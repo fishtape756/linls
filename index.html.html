@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Wireman Wisdom — Gator's Zone</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #111111;
+      font-family: 'Georgia', serif;
+      color: #FFFFFF;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px 48px;
+    }
+
+    .brand-strip {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .wrench-icon {
+      font-size: 44px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 6px;
+    }
+
+    .display-name {
+      font-size: 28px;
+      font-weight: bold;
+      color: #FFFFFF;
+      letter-spacing: 1px;
+    }
+
+    .title-line {
+      font-size: 11px;
+      color: #888888;
+      margin-top: 4px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      margin-top: 14px;
+      font-style: italic;
+      color: #F0C96E;
+      font-size: 15px;
+      line-height: 1.5;
+      padding: 0 8px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: #C9A84C;
+      margin: 22px auto;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #888888;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .links {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: 'Georgia', serif;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s;
+      cursor: pointer;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    /* FREE — stands out */
+    .btn-free {
+      background: linear-gradient(135deg, #1a2a1a, #1e3a1e);
+      border: 2px solid #4CAF50;
+      color: #FFFFFF;
+      position: relative;
+    }
+    .btn-free:hover { border-color: #6FCF74; }
+
+    /* Gold — primary */
+    .btn-gold {
+      background: #C9A84C;
+      color: #111111;
+    }
+    .btn-gold:hover { background: #F0C96E; }
+
+    /* Dark — secondary */
+    .btn-dark {
+      background: #1E1E1E;
+      color: #FFFFFF;
+      border: 1px solid #333333;
+    }
+    .btn-dark:hover { border-color: #C9A84C; }
+
+    /* Outline — high-end tier */
+    .btn-outline {
+      background: transparent;
+      color: #C9A84C;
+      border: 1.5px solid #C9A84C;
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.08); }
+
+    .btn-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .btn-title {
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .btn-subtitle {
+      font-size: 11px;
+      opacity: 0.7;
+      font-style: italic;
+    }
+
+    .btn-price {
+      font-size: 15px;
+      font-weight: bold;
+      white-space: nowrap;
+      margin-left: 14px;
+      flex-shrink: 0;
+    }
+
+    .free-badge {
+      display: inline-block;
+      background: #4CAF50;
+      color: #fff;
+      font-size: 11px;
+      font-style: normal;
+      font-weight: bold;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    /* Podcast banner */
+    .podcast-banner {
+      width: 100%;
+      max-width: 480px;
+      background: #1A1A1A;
+      border: 1px solid #333;
+      border-left: 4px solid #C9A84C;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 0;
+      text-decoration: none;
+      display: block;
+      transition: border-color 0.15s;
+    }
+    .podcast-banner:hover { border-color: #F0C96E; }
+
+    .podcast-ep {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 4px;
+    }
+    .podcast-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+    .podcast-sub {
+      font-size: 12px;
+      color: #888888;
+    }
+
+    /* Social */
+    .social-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 4px;
+      background: #1A1A1A;
+      border: 1px solid #333;
+      color: #CCCCCC;
+      text-decoration: none;
+      font-size: 13px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .social-btn:hover { border-color: #C9A84C; color: #C9A84C; }
+
+    .closing {
+      margin-top: 36px;
+      font-size: 12px;
+      font-style: italic;
+      color: #555555;
+      text-align: center;
+      max-width: 340px;
+      line-height: 1.7;
+    }
+
+    .website-link {
+      display: block;
+      margin-top: 10px;
+      color: #C9A84C;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="brand-strip">
+    <span class="wrench-icon">🔧</span>
+    <div class="brand-name">Daily Wireman Wisdom</div>
+    <div class="display-name">Andre "Gator" Daniels</div>
+    <div class="title-line">Master Electrician · IBEW Local 756 · 30+ Years · 48 States</div>
+    <div class="tagline">"Your name is your currency.<br>Your work is your signature."</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FREE LEAD MAGNET — always first -->
+  <div style="width:100%;max-width:480px;margin-bottom:8px;">
+    <div class="section-label">Start Here — Free</div>
+  </div>
+
+  <div class="links" style="margin-bottom:0;">
+    <a class="btn btn-free" href="https://payhip.com/GatorsZone" target="_blank" rel="noopener">
+      <div class="btn-label">
+        <div class="btn-title">The 18 Laws for Journeymen</div>
+        <div class="btn-subtitle">Your foundation. Download it. Keep it in the truck.</div>
+      </div>
+      <span class="free-badge">FREE</span>
+    </a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PODCAST -->
+  <div style="width:100%;max-width:480px;margin-bottom:10px;">
+    <div class="section-label">🎙️ Podcast · Season 4 Now Live</div>
+  </div>
+
+  <a class="podcast-banner" href="https://open.spotify.com/show/0OxFPccvUte5y274NOFI4t" target="_blank" rel="noopener">
+    <div class="podcast-ep">New Episodes Every Sunday · Free</div>
+    <div class="podcast-title">Daily Wireman Wisdom</div>
+    <div class="podcast-sub">Season 4: The 18 Laws of the Craftsman's Code · Spotify · Apple · YouTube</div>
+  </a>
+
+  <div class="divider"></div>
+
+  <!-- BOOKS -->
+  <div style="width:100%;max-width:480px;margin-bottom:10px;">
+    <div class="section-label">📖 The Books</div>
+  </div>
+
+  <div class="links" style="margin-bottom:0;">
+    <a class="btn btn-gold" href="https://payhip.com/GatorsZone" target="_blank" rel="noopener">
+      <div class="btn-label">
+        <div class="btn-title">Your Name Is Your Currency</div>
+        <div class="btn-subtitle">A Letter to My Son · 45 chapters · 48 states</div>
+      </div>
+      <div class="btn-price">$22</div>
+    </a>
+
+    <a class="btn btn-gold" href="https://payhip.com/GatorsZone" target="_blank" rel="noopener">
+      <div class="btn-label">
+        <div class="btn-title">Your Work Is Your Signature</div>
+        <div class="btn-subtitle">Eighteen Laws of the Craftsman's Code · Coming Soon</div>
+      </div>
+      <div class="btn-price">→</div>
+    </a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PRODUCTS -->
+  <div style="width:100%;max-width:480px;margin-bottom:10px;">
+    <div class="section-label">🛠️ Tools for the Trade — Gator's Zone</div>
+  </div>
+
+  <div class="links" style="margin-bottom:0;">
+
+    <a class="btn btn-dark" href="https://payhip.com/GatorsZone" target="_blank" rel="noopener">
+      <div class="btn-label">
+        <div class="btn-title">Protocol Cards</div>
+        <div class="btn-subtitle">5 field-ready cards · Fits in your job box</div>
+      </div>
+      <div class="btn-price" style="color:#C9A84C;">$7</div>
+    </a>
+
+    <a class="btn btn-dark" href="https://payhip.com/GatorsZone" target="_blank" rel="noopener">
+      <div class="btn-label">
+        <div class="btn-title">Road Jewels Survival Guide</div>
+        <div class="btn-subtitle">Everything you need before you hit the road</div>
+      </div>
+      <div class="btn-price" style="color:#C9A84C;">→</div>
+    </a>
+
+    <a class="btn btn-dark" href="https://payhip.com/GatorsZone" target="_blank" rel="noopener">
+      <div class="btn-label">
+        <div class="btn-title">Master Wireman Operating System</div>
+        <div class="btn-subtitle">The complete system · Built for serious craftsmen</div>
+      </div>
+      <div class="btn-price" style="color:#C9A84C;">$147</div>
+    </a>
+
+    <a class="btn btn-dark" href="https://payhip.com/GatorsZone" target="_blank" rel="noopener">
+      <div class="btn-label">
+        <div class="btn-title">The Gator Table — Inner Circle</div>
+        <div class="btn-subtitle">Real-time judgment. Direct access. Ongoing.</div>
+      </div>
+      <div class="btn-price" style="color:#C9A84C;">$47<span style="font-size:10px;opacity:0.7;">/mo</span></div>
+    </a>
+
+    <a class="btn btn-outline" href="https://payhip.com/GatorsZone" target="_blank" rel="noopener">
+      <div class="btn-label">
+        <div class="btn-title">Private Advisory</div>
+        <div class="btn-subtitle">One-on-one with Gator · Serious inquiries only</div>
+      </div>
+      <div class="btn-price">$5,000</div>
+    </a>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SOCIAL -->
+  <div style="width:100%;max-width:480px;text-align:center;margin-bottom:12px;">
+    <div class="section-label" style="margin-bottom:14px;">Find Me Here</div>
+    <div class="social-row">
+      <a class="social-btn" href="https://www.facebook.com/DailyWiremanWisdom" target="_blank" rel="noopener">Facebook</a>
+      <a class="social-btn" href="https://www.youtube.com/@DailyWiremanWisdom" target="_blank" rel="noopener">YouTube</a>
+      <a class="social-btn" href="https://www.tiktok.com/@dailywiremanwisdom" target="_blank" rel="noopener">TikTok</a>
+      <a class="social-btn" href="https://www.instagram.com/dailywiremanwisdom" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="closing">
+    "Carry your union card with pride.<br>But carry your respect even higher."
+    <a class="website-link" href="https://andregatordaniels.com" target="_blank" rel="noopener">andregatordaniels.com</a>
+  </div>
+
+</body>
+</html>
